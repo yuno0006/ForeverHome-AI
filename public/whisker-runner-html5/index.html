@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#92dcff" />
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Play Whisker Runner, a cat-themed endless runner."
+    />
+    <title>Whisker Runner</title>
+    <script type="module" crossorigin src="./assets/index-Z-pB8Z1v.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BixGr4Sg.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">FOREVERHOME ARCADE</p>
+          <h1>Whisker Runner <span aria-hidden="true">🐾</span></h1>
+        </div>
+        <div class="scoreboard" aria-live="polite">
+          <div><span>BEST</span><strong id="best-score">00000</strong></div>
+          <div><span>SCORE</span><strong id="current-score">00000</strong></div>
+        </div>
+      </header>
+
+      <section class="game-frame" aria-label="Whisker Runner game">
+        <canvas id="game-canvas" width="960" height="400" aria-label="Game track"></canvas>
+        <div id="game-overlay" class="game-overlay">
+          <p id="overlay-kicker" class="overlay-kicker">READY, KITTY?</p>
+          <h2 id="overlay-title">Help the cat keep running!</h2>
+          <p id="overlay-copy">Jump over the boxes and see how far you can go.</p>
+          <button id="play-button" class="play-button" type="button">Start game</button>
+        </div>
+      </section>
+
+      <footer class="game-footer">
+        <p><kbd>SPACE</kbd> or <kbd>↑</kbd> to jump <span aria-hidden="true">·</span> Tap the game on mobile</p>
+        <button id="jump-button" class="jump-button" type="button" disabled>Jump</button>
+      </footer>
+    </main>
+  </body>
+</html>
