@@ -460,7 +460,6 @@ src/
 │   ├── report/                       # Badge, Concerns, Mitigations, AltCats
 │   ├── assessment/                   # Questions, Progress, Scenario
 │   ├── insights/                     # CatsNeedingAttention, CommonConcerns
-│   ├── game/                         # WhiskerRunner game + sprite components
 │   ├── cats/                         # CatCard, CatProfile
 │   └── ui/                           # shadcn components + CatElements
 ├── lib/
@@ -471,7 +470,11 @@ src/
 │   ├── verifyAuthToken.ts            # Firebase ID token verification (jose/JWKS)
 │   ├── firebase.ts                   # Firebase config + initialization
 │   ├── firestoreService.ts           # Database CRUD operations
-│   └── whiskerRunner/                # Game engine, RNG, high scores
+├── game/                             # WhiskerRunner game, all feature code
+│   ├── components/                   # Game, dialog, leaderboard, sprites
+│   ├── engine/                       # Game logic and RNG
+│   ├── services/                     # High-score storage and leaderboard
+│   └── types/                        # Game state and tuning constants
 ├── data/
 │   ├── demoCats.ts                   # 9 detailed cat profiles
 │   └── nineLivesProtocol.ts          # 9 Lives curriculum (days 1-14)

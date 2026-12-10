@@ -14,7 +14,7 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { ObstacleSprite } from "./ObstacleSprite";
-import type { ObstacleType } from "@/types/whiskerRunner";
+import type { ObstacleType } from "@/game/types/whiskerRunner";
 
 const ALLOWED_FILLS = new Set([
   "var(--color-coral)",

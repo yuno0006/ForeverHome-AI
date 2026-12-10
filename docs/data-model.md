@@ -373,7 +373,7 @@ interface GameState {
 }
 ```
 
-**Constants**: Gravity, jump velocity, obstacle sizing — all in `src/types/whiskerRunner.ts`
+**Constants**: Gravity, jump velocity, obstacle sizing — all in `src/game/types/whiskerRunner.ts`
 **Leaderboard**: `leaderboard/{userId}` — `{ uid, displayName, photoURL, highScore, lastPlayed }`
 
 ---

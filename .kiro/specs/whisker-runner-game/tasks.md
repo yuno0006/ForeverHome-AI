@@ -7,15 +7,15 @@ This plan builds Whisker Runner bottom-up: pure, framework-free data models and 
 ## Tasks
 
 - [x] 1. Set up types and tuning constants
-  - [x] 1.1 Create `src/types/whiskerRunner.ts` with `GameStatus`, `ObstacleType`, `Obstacle`, `InputState`, `GameState` interfaces and all tuning constants (`GROUND_Y`, `GRAVITY`, `JUMP_VELOCITY`, `STAND_HEIGHT`, `DUCK_HEIGHT`, `CAT_X`, `CAT_WIDTH`, `BASE_SPEED`, `MAX_SPEED`, `SPEED_RAMP_PER_SEC`, `MIN_SPAWN_GAP`, `MAX_SPAWN_GAP`, `SCORE_PER_WORLD_UNIT`) exactly as specified in the design
+  - [x] 1.1 Create `src/game/types/whiskerRunner.ts` with `GameStatus`, `ObstacleType`, `Obstacle`, `InputState`, `GameState` interfaces and all tuning constants (`GROUND_Y`, `GRAVITY`, `JUMP_VELOCITY`, `STAND_HEIGHT`, `DUCK_HEIGHT`, `CAT_X`, `CAT_WIDTH`, `BASE_SPEED`, `MAX_SPEED`, `SPEED_RAMP_PER_SEC`, `MIN_SPAWN_GAP`, `MAX_SPAWN_GAP`, `SCORE_PER_WORLD_UNIT`) exactly as specified in the design
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.6, 2.7, 3.1_
-  - [x] 1.2 Create `src/lib/whiskerRunner/rng.ts` exporting the `Rng` type and `createRng(seed)` implementing the mulberry32 deterministic PRNG (no external dependency), guarded to be safely importable in any environment
+  - [x] 1.2 Create `src/game/engine/rng.ts` exporting the `Rng` type and `createRng(seed)` implementing the mulberry32 deterministic PRNG (no external dependency), guarded to be safely importable in any environment
     - _Requirements: 7.1, 7.2, 7.3_
   - [x]* 1.3 Write unit tests for `rng.ts` verifying `createRng` returns numbers in `[0, 1)` and that the same seed always produces the same output sequence
     - _Requirements: 7.3_
 
 - [x] 2. Implement gameEngine: initial state and scoring
-  - [x] 2.1 In `src/lib/whiskerRunner/gameEngine.ts`, implement `createInitialState(bestScore, seed?)` (status `"idle"`, zeroed distance/score/elapsedMs, empty obstacles, carried-over `bestScore`, `BASE_SPEED`, initialized `rngSeed`/`nextSpawnDistance`) and `computeScore(distance)` (`Math.floor(distance * SCORE_PER_WORLD_UNIT)`)
+  - [x] 2.1 In `src/game/engine/gameEngine.ts`, implement `createInitialState(bestScore, seed?)` (status `"idle"`, zeroed distance/score/elapsedMs, empty obstacles, carried-over `bestScore`, `BASE_SPEED`, initialized `rngSeed`/`nextSpawnDistance`) and `computeScore(distance)` (`Math.floor(distance * SCORE_PER_WORLD_UNIT)`)
     - _Requirements: 3.1, 4.4_
   - [x]* 2.2 Write property test for `createInitialState`
     - **Property 13: Restart preserves best score, resets everything else**
@@ -88,7 +88,7 @@ This plan builds Whisker Runner bottom-up: pure, framework-free data models and 
   - Ensure all tests pass, ask the user if questions arise.
 
 - [x] 9. Implement highScoreStorage module
-  - [x] 9.1 Create `src/lib/whiskerRunner/highScoreStorage.ts` implementing `getBestScore()` and `setBestScoreIfHigher(score)` under key `"whiskerRunner:bestScore"`, mirroring the `try { ... } catch { /* private browsing */ }` guard pattern from `firestoreService.ts`, with an in-memory fallback when `localStorage`/`window` is unavailable or throws, and treating corrupted/non-numeric stored values as `0`
+  - [x] 9.1 Create `src/game/services/highScoreStorage.ts` implementing `getBestScore()` and `setBestScoreIfHigher(score)` under key `"whiskerRunner:bestScore"`, mirroring the `try { ... } catch { /* private browsing */ }` guard pattern from `firestoreService.ts`, with an in-memory fallback when `localStorage`/`window` is unavailable or throws, and treating corrupted/non-numeric stored values as `0`
     - _Requirements: 3.2, 3.3, 3.4, 3.5_
   - [x]* 9.2 Write property test for `highScoreStorage`
     - **Property 11: Best score never decreases**
@@ -103,15 +103,15 @@ This plan builds Whisker Runner bottom-up: pure, framework-free data models and 
   - Ensure all tests pass, ask the user if questions arise.
 
 - [x] 11. Implement pixel-art sprite rendering layer
-  - [x] 11.1 Create `src/components/game/sprites/CatSprite.tsx`: a blocky, low-resolution "pixel" grid (inline SVG built from a `<rect>` grid, or a raster sprite with `image-rendering: pixelated` / `-webkit-crisp-edges`) for the cat character in standing, jumping, and ducking poses, using only `coral`/`sage`/`honey`/`cocoa`/`cream` design tokens for pixel fills
+  - [x] 11.1 Create `src/game/components/sprites/CatSprite.tsx`: a blocky, low-resolution "pixel" grid (inline SVG built from a `<rect>` grid, or a raster sprite with `image-rendering: pixelated` / `-webkit-crisp-edges`) for the cat character in standing, jumping, and ducking poses, using only `coral`/`sage`/`honey`/`cocoa`/`cream` design tokens for pixel fills
     - _Requirements: 5.1, 5.5_
-  - [x] 11.2 Create `src/components/game/sprites/ObstacleSprite.tsx`: pixel-art variants for ground obstacles (vacuum cleaner, laundry basket, broom) and air obstacles (hanging string/bird toy), selected by `ObstacleType`, using the same crisp-edge pixel-art technique and design token palette
+  - [x] 11.2 Create `src/game/components/sprites/ObstacleSprite.tsx`: pixel-art variants for ground obstacles (vacuum cleaner, laundry basket, broom) and air obstacles (hanging string/bird toy), selected by `ObstacleType`, using the same crisp-edge pixel-art technique and design token palette
     - _Requirements: 2.6, 5.1, 5.5_
   - [x]* 11.3 Write unit tests verifying `CatSprite` and `ObstacleSprite` render with the pixelated rendering technique applied and use only design-palette color tokens (no colors outside `coral`/`sage`/`honey`/`cocoa`/`cream`)
     - _Requirements: 5.1, 5.5_
 
 - [x] 12. Implement WhiskerRunnerGame component
-  - [x] 12.1 Create `src/components/game/WhiskerRunnerGame.tsx` with the RAF loop: `GameState` held in a `useRef` updated every frame via `stepGame`/`checkCollision`, a throttled `useState` tick for score/status HUD, cat/obstacle DOM nodes positioned via direct `style.transform` writes from the ref, and cleanup on unmount (cancel RAF, remove listeners)
+  - [x] 12.1 Create `src/game/components/WhiskerRunnerGame.tsx` with the RAF loop: `GameState` held in a `useRef` updated every frame via `stepGame`/`checkCollision`, a throttled `useState` tick for score/status HUD, cat/obstacle DOM nodes positioned via direct `style.transform` writes from the ref, and cleanup on unmount (cancel RAF, remove listeners)
     - _Requirements: 2.1, 7.1, 7.3_
   - [x] 12.2 Add keyboard input handling: `Space`/`ArrowUp` calling `requestJump` on edge-triggered `keydown` (not `keypress`-repeat), `ArrowDown` calling `setDucking(true)` on `keydown` and `setDucking(false)` on `keyup`
     - _Requirements: 2.2, 2.3, 2.9, 6.1_
@@ -132,7 +132,7 @@ This plan builds Whisker Runner bottom-up: pure, framework-free data models and 
   - Ensure all tests pass, ask the user if questions arise.
 
 - [x] 14. Implement WhiskerRunnerDialog wrapper
-  - [x] 14.1 Create `src/components/game/WhiskerRunnerDialog.tsx` wrapping `Dialog`/`DialogContent` from `@/components/ui/dialog` with a `DialogTitle` ("Whisker Runner 🐾"), dynamically importing `WhiskerRunnerGame` via `next/dynamic(() => import("./WhiskerRunnerGame"), { ssr: false })`, passing `catName` through, and relying on `Dialog`'s default unmount-on-close behavior
+  - [x] 14.1 Create `src/game/components/WhiskerRunnerDialog.tsx` wrapping `Dialog`/`DialogContent` from `@/components/ui/dialog` with a `DialogTitle` ("Whisker Runner 🐾"), dynamically importing `WhiskerRunnerGame` via `next/dynamic(() => import("./WhiskerRunnerGame"), { ssr: false })`, passing `catName` through, and relying on `Dialog`'s default unmount-on-close behavior
     - _Requirements: 1.5, 1.7, 7.1, 7.2_
   - [x]* 14.2 Write unit tests for `WhiskerRunnerDialog`: renders no game DOM when `open === false`, and dynamically mounts the game when `open === true`
     - _Requirements: 1.5, 1.7_

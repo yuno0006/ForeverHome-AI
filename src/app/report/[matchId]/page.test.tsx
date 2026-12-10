@@ -14,7 +14,7 @@
  * To reach `requestSent` without a full integration setup, this test
  * mocks `next/navigation`, `@/hooks/useAuth`, `global.fetch` (for
  * `/api/counselor` and `/api/adoption-request`), and
- * `@/components/game/WhiskerRunnerDialog` (already covered by its own
+ * `@/game/components/WhiskerRunnerDialog` (already covered by its own
  * test file), then drives the real component through its actual
  * "Start Adoption Process" -> fill form -> "Send Request" UI flow so
  * `requestSent` becomes `true` via the component's own
@@ -65,7 +65,7 @@ vi.mock("@/lib/firestoreService", () => ({
 // Already covered by its own test file (WhiskerRunnerDialog.test.tsx) —
 // mocked here with a simple test double so this test focuses on the
 // report page's own button wiring, not the dialog's internals.
-vi.mock("@/components/game/WhiskerRunnerDialog", () => ({
+vi.mock("@/game/components/WhiskerRunnerDialog", () => ({
   WhiskerRunnerDialog: (props: { open: boolean }) =>
     props.open ? <div data-testid="game-dialog-open" /> : null,
 }));

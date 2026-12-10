@@ -52,9 +52,9 @@ vi.mock("canvas-confetti", () => ({
   default: vi.fn(),
 }));
 
-vi.mock("@/lib/whiskerRunner/gameEngine", async () => {
-  const actual = await vi.importActual<typeof import("@/lib/whiskerRunner/gameEngine")>(
-    "@/lib/whiskerRunner/gameEngine"
+vi.mock("@/game/engine/gameEngine", async () => {
+  const actual = await vi.importActual<typeof import("@/game/engine/gameEngine")>(
+    "@/game/engine/gameEngine"
   );
 
   return {

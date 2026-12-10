@@ -35,7 +35,7 @@ import {
   InputState,
   Obstacle,
   ObstacleType,
-} from "@/types/whiskerRunner";
+} from "@/game/types/whiskerRunner";
 
 // =============================================================================
 // SHARED ARBITRARIES

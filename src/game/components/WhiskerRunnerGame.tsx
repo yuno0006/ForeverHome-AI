@@ -28,20 +28,20 @@ import confetti from "canvas-confetti";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
-import { submitScore } from "@/lib/whiskerRunner/leaderboardService";
-import { NyanCatSprite, type CatPose } from "@/components/game/sprites/NyanCatSprite";
-import { ObstacleSprite } from "@/components/game/sprites/ObstacleSprite";
+import { submitScore } from "@/game/services/leaderboardService";
+import { NyanCatSprite, type CatPose } from "@/game/components/sprites/NyanCatSprite";
+import { ObstacleSprite } from "@/game/components/sprites/ObstacleSprite";
 import {
   createInitialState,
   stepGame,
   checkCollision,
-} from "@/lib/whiskerRunner/gameEngine";
+} from "@/game/engine/gameEngine";
 import {
   getBestScore,
   setBestScoreIfHigher,
-} from "@/lib/whiskerRunner/highScoreStorage";
-import type { GameState, InputState } from "@/types/whiskerRunner";
-import { CAT_X, CAT_WIDTH, STAND_HEIGHT, CAT_RENDER_WIDTH, CAT_RENDER_HEIGHT } from "@/types/whiskerRunner";
+} from "@/game/services/highScoreStorage";
+import type { GameState, InputState } from "@/game/types/whiskerRunner";
+import { CAT_X, CAT_WIDTH, STAND_HEIGHT, CAT_RENDER_WIDTH, CAT_RENDER_HEIGHT } from "@/game/types/whiskerRunner";
 
 // ─── Web Audio API sound effects (synthesised, no external files) ───
 

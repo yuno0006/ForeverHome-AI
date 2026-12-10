@@ -4,9 +4,9 @@ import { useEffect, useState, useRef, useMemo } from "react";
 import {
   subscribeLeaderboard,
   type LeaderboardEntry,
-} from "@/lib/whiskerRunner/leaderboardService";
+} from "@/game/services/leaderboardService";
 import { useAuth } from "@/hooks/useAuth";
-import { getBestScore } from "@/lib/whiskerRunner/highScoreStorage";
+import { getBestScore } from "@/game/services/highScoreStorage";
 
 const MEDAL_COLORS = ["#F9A825", "#9E9E9E", "#8D6E63"];
 const MEDAL_EMOJIS = ["🥇", "🥈", "🥉"];

@@ -165,7 +165,7 @@ The primary button's `onClick`, styling, and position are unchanged — it remai
 
 ### 2. `WhiskerRunnerDialog`
 
-**File:** `src/components/game/WhiskerRunnerDialog.tsx`
+**File:** `src/game/components/WhiskerRunnerDialog.tsx`
 
 ```tsx
 interface WhiskerRunnerDialogProps {
@@ -183,7 +183,7 @@ Responsibilities:
 
 ### 3. `WhiskerRunnerGame`
 
-**File:** `src/components/game/WhiskerRunnerGame.tsx`
+**File:** `src/game/components/WhiskerRunnerGame.tsx`
 
 ```tsx
 interface WhiskerRunnerGameProps {
@@ -219,7 +219,7 @@ Responsibilities:
 
 ### 4. `gameEngine` (pure logic module)
 
-**File:** `src/lib/whiskerRunner/gameEngine.ts`
+**File:** `src/game/engine/gameEngine.ts`
 
 No React, no DOM, no `window` — importable and testable in plain Node/Vitest, exactly like `compatibilityEngine.ts`.
 
@@ -234,7 +234,7 @@ export function computeScore(distance: number): number;
 
 ### 5. `highScoreStorage`
 
-**File:** `src/lib/whiskerRunner/highScoreStorage.ts`
+**File:** `src/game/services/highScoreStorage.ts`
 
 ```typescript
 export function getBestScore(): number;
@@ -245,7 +245,7 @@ Mirrors the existing `localStorage` guard pattern used in `firestoreService.ts` 
 
 ### 6. `rng` (seeded PRNG)
 
-**File:** `src/lib/whiskerRunner/rng.ts`
+**File:** `src/game/engine/rng.ts`
 
 ```typescript
 export type Rng = () => number; // returns float in [0, 1)
@@ -257,7 +257,7 @@ Used exclusively by obstacle spawning so that, given a fixed seed and fixed sequ
 ## Data Models
 
 ```typescript
-// src/types/whiskerRunner.ts
+// src/game/types/whiskerRunner.ts
 
 export type GameStatus = "idle" | "running" | "ended";
 
@@ -399,8 +399,8 @@ function setBestScoreIfHigher(score: number): { best: number; isNewHighScore: bo
 ## Example Usage
 
 ```typescript
-import { createInitialState, stepGame, requestJump, setDucking, checkCollision } from "@/lib/whiskerRunner/gameEngine";
-import { getBestScore, setBestScoreIfHigher } from "@/lib/whiskerRunner/highScoreStorage";
+import { createInitialState, stepGame, requestJump, setDucking, checkCollision } from "@/game/engine/gameEngine";
+import { getBestScore, setBestScoreIfHigher } from "@/game/services/highScoreStorage";
 
 let state = createInitialState(getBestScore());
 state = { ...state, status: "running" };

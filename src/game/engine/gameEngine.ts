@@ -29,8 +29,8 @@ import {
   SPEED_RAMP_PER_SEC,
   STAND_HEIGHT,
   GameState,
-} from "@/types/whiskerRunner";
-import { createRng } from "@/lib/whiskerRunner/rng";
+} from "@/game/types/whiskerRunner";
+import { createRng } from "@/game/engine/rng";
 
 // Ground obstacle sizing (vacuum cleaner / laundry basket / broom): low
 // enough that jumping clears them, but tall enough (and at `y = 0`) that

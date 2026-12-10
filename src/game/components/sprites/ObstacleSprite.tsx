@@ -4,7 +4,7 @@
 // Realistic-ish household items and themed season obstacles rendered as inline SVGs.
 // Auto-scale cleanly at any size. No pixel-art grid, no emoji fallbacks.
 
-import type { ObstacleType } from "@/types/whiskerRunner";
+import type { ObstacleType } from "@/game/types/whiskerRunner";
 
 interface ObstacleSpriteProps {
   type: ObstacleType;

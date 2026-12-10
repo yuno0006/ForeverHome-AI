@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { WhiskerRunnerDialog } from "@/components/game/WhiskerRunnerDialog";
+import { WhiskerRunnerDialog } from "@/game/components/WhiskerRunnerDialog";
 import { getCatById, demoCats } from "@/data/demoCats";
 import { getShelterById } from "@/data/demoShelters";
 import { getFallbackExplanation } from "@/lib/fallbackExplanations";

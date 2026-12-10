@@ -25,19 +25,19 @@ import confetti from "canvas-confetti";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { StickerBadge } from "@/components/ui/CatElements";
-import { CatSprite, type CatPose } from "@/components/game/sprites/CatSprite";
-import { ObstacleSprite } from "@/components/game/sprites/ObstacleSprite";
+import { CatSprite, type CatPose } from "@/game/components/sprites/CatSprite";
+import { ObstacleSprite } from "@/game/components/sprites/ObstacleSprite";
 import {
   createInitialState,
   stepGame,
   checkCollision,
-} from "@/lib/whiskerRunner/gameEngine";
+} from "@/game/engine/gameEngine";
 import {
   getBestScore,
   setBestScoreIfHigher,
-} from "@/lib/whiskerRunner/highScoreStorage";
-import type { GameState, InputState } from "@/types/whiskerRunner";
-import { CAT_X, CAT_WIDTH, STAND_HEIGHT } from "@/types/whiskerRunner";
+} from "@/game/services/highScoreStorage";
+import type { GameState, InputState } from "@/game/types/whiskerRunner";
+import { CAT_X, CAT_WIDTH, STAND_HEIGHT } from "@/game/types/whiskerRunner";
 
 interface WhiskerRunnerGameProps {
   catName: string;
